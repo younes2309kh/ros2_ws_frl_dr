@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Source ROS 2
+source /opt/ros/humble/setup.bash
+
+# Source your workspace
+source /home/ubuntu/your_ws/install/setup.bash
+
+# Launch your file
+ros2 launch your_package your_launch_file.launch.py
+
+chmod +x ~/start_ros2.sh
+
+sudo nano /etc/systemd/system/ros2_launch.service
+
+[Unit]
+Description=ROS 2 Launch Service
+After=network.target
+
+[Service]
+User=ubuntu
+ExecStart=/home/ubuntu/start_ros2.sh
+Restart=always
+Environment=DISPLAY=:0
+Environment=ROS_DOMAIN_ID=0
+
+[Install]
+WantedBy=multi-user.target
